@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>See Where You Stand | Contract Bazaar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --cb-orange:#E8751A; --cb-orange-hover:#D06816; --cb-orange-light:#FEF4EC; --cb-orange-glow:rgba(232,117,26,0.15); --cb-charcoal:#333333; --cb-dark:#1A1A1A; --cb-white:#FFFFFF; --cb-off-white:#FAFAF8; --cb-gray-50:#F7F7F5; --cb-gray-100:#F2F2F0; --cb-gray-200:#E0E0DE; --cb-gray-400:#9A9A98; --cb-gray-600:#6B6B69; --cb-green:#1B8F4B; --cb-green-light:#EEFBF3; --cb-red:#C9403F; --cb-red-light:#FDF0F0; --cb-navy:#1C2A3A; --font-main:'DM Sans',sans-serif; --font-mono:'IBM Plex Mono',monospace; }
+  *{margin:0;padding:0;box-sizing:border-box}body{font-family:var(--font-main);color:var(--cb-charcoal);background:var(--cb-off-white);-webkit-font-smoothing:antialiased;min-height:100vh}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(250,250,248,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--cb-gray-200);padding:14px 24px;display:flex;align-items:center;gap:10px}.nav-logo{width:28px;height:28px;background:var(--cb-orange);border-radius:5px;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-weight:600;font-size:11px;color:var(--cb-white)}.nav-name{font-weight:600;font-size:14px;color:var(--cb-charcoal)}
+  .progress-wrap{position:fixed;top:57px;left:0;right:0;z-index:99;height:3px;background:var(--cb-gray-200)}.progress-bar{height:100%;background:var(--cb-orange);transition:width 0.4s ease;width:0%}
+  .container{max-width:560px;margin:0 auto;padding:100px 24px 60px;min-height:100vh;display:flex;flex-direction:column}
+  .screen{display:none;animation:fadeIn 0.35s ease-out;flex:1}.screen.active{display:flex;flex-direction:column}@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  .intro-icon{width:56px;height:56px;background:var(--cb-orange-light);border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:24px}.intro-icon svg{width:28px;height:28px;stroke:var(--cb-orange);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .screen-title{font-size:28px;font-weight:700;color:var(--cb-dark);letter-spacing:-1px;line-height:1.15;margin-bottom:12px}.screen-sub{font-size:16px;line-height:1.6;color:var(--cb-gray-600);margin-bottom:32px}
+  .intro-points{display:flex;flex-direction:column;gap:12px;margin-bottom:36px}.intro-point{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--cb-charcoal)}.intro-point-icon{width:32px;height:32px;border-radius:8px;background:var(--cb-gray-100);display:flex;align-items:center;justify-content:center;flex-shrink:0}.intro-point-icon svg{width:16px;height:16px;stroke:var(--cb-orange);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .q-number{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--cb-orange);letter-spacing:1px;margin-bottom:8px}.q-text{font-size:22px;font-weight:700;color:var(--cb-dark);letter-spacing:-0.5px;line-height:1.25;margin-bottom:28px}.q-options{display:flex;flex-direction:column;gap:10px;margin-bottom:32px}
+  .q-option{padding:16px 18px;background:var(--cb-white);border:2px solid var(--cb-gray-200);border-radius:12px;font-family:var(--font-main);font-size:15px;color:var(--cb-charcoal);cursor:pointer;transition:border-color 0.2s,background 0.2s;text-align:left;display:flex;align-items:center;gap:12px}.q-option:hover{border-color:var(--cb-orange);background:var(--cb-orange-light)}.q-option.selected{border-color:var(--cb-orange);background:var(--cb-orange-light)}
+  .q-option-dot{width:20px;height:20px;border-radius:50%;border:2px solid #C8C8C6;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:border-color 0.2s,background 0.2s}.q-option.selected .q-option-dot{border-color:var(--cb-orange);background:var(--cb-orange)}.q-option.selected .q-option-dot::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--cb-white)}
+  .btn-primary{padding:16px 32px;background:var(--cb-orange);color:var(--cb-white);font-family:var(--font-main);font-size:16px;font-weight:700;border:none;border-radius:12px;cursor:pointer;transition:background 0.2s,transform 0.1s;letter-spacing:-0.2px;width:100%}.btn-primary:hover{background:var(--cb-orange-hover)}.btn-primary:active{transform:scale(0.98)}.btn-primary:disabled{opacity:0.4;cursor:not-allowed}
+  .btn-back{padding:10px 0;background:none;border:none;font-family:var(--font-main);font-size:14px;color:var(--cb-gray-400);cursor:pointer;margin-top:12px;text-align:center;width:100%}.btn-back:hover{color:var(--cb-charcoal)}.spacer{flex:1}
+  .score-ring-wrap{display:flex;align-items:center;gap:24px;margin-bottom:24px}.score-ring{width:100px;height:100px;position:relative;flex-shrink:0}.score-ring svg{width:100%;height:100%;transform:rotate(-90deg)}.score-ring-bg{fill:none;stroke:var(--cb-gray-200);stroke-width:8}.score-ring-fill{fill:none;stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset 1s ease-out}.score-ring-fill.strong{stroke:var(--cb-green)}.score-ring-fill.moderate{stroke:var(--cb-orange)}.score-ring-fill.weak{stroke:var(--cb-red)}
+  .score-ring-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.score-ring-number{font-family:var(--font-mono);font-size:28px;font-weight:600;color:var(--cb-dark);line-height:1}.score-ring-label{font-size:10px;color:var(--cb-gray-400);text-transform:uppercase;letter-spacing:0.5px;margin-top:2px}
+  .score-summary{flex:1}.score-summary h2{font-size:20px;font-weight:700;color:var(--cb-dark);margin-bottom:4px;letter-spacing:-0.5px}.score-summary p{font-size:14px;color:var(--cb-gray-600);line-height:1.5}
+  .result-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:100px;font-size:14px;font-weight:600;margin-bottom:20px}.result-badge.strong{background:var(--cb-green-light);color:var(--cb-green)}.result-badge.moderate{background:var(--cb-orange-light);color:var(--cb-orange)}.result-badge.weak{background:var(--cb-red-light);color:var(--cb-red)}.result-badge svg{width:16px;height:16px;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.result-badge.strong svg{stroke:var(--cb-green)}.result-badge.moderate svg{stroke:var(--cb-orange)}.result-badge.weak svg{stroke:var(--cb-red)}
+  .factors{display:flex;flex-direction:column;gap:10px;margin-bottom:28px;background:var(--cb-white);border:1px solid var(--cb-gray-200);border-radius:14px;padding:20px}.factors-title{font-size:13px;font-weight:700;color:var(--cb-dark);margin-bottom:4px}.factor-row{display:flex;align-items:center;gap:10px}.factor-label{font-size:12px;color:var(--cb-gray-600);width:100px;flex-shrink:0}.factor-bar-bg{flex:1;height:8px;background:var(--cb-gray-100);border-radius:4px;overflow:hidden}.factor-bar-fill{height:100%;border-radius:4px;transition:width 0.8s ease-out}.factor-bar-fill.good{background:var(--cb-green)}.factor-bar-fill.mid{background:var(--cb-orange)}.factor-bar-fill.low{background:var(--cb-red)}.factor-val{font-family:var(--font-mono);font-size:11px;color:var(--cb-gray-400);width:32px;text-align:right}
+  .steps-preview-box{background:var(--cb-white);border:1px solid var(--cb-gray-200);border-radius:14px;padding:18px 20px;margin-bottom:24px;position:relative;overflow:hidden}.steps-preview-header{font-family:var(--font-mono);font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--cb-orange);font-weight:600;margin-bottom:8px}
+  .step-preview{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--cb-gray-100)}.step-preview:last-child{border-bottom:none}.step-preview-num{width:24px;height:24px;border-radius:6px;background:var(--cb-orange-light);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--cb-orange);flex-shrink:0;margin-top:1px}.step-preview h4{font-size:14px;font-weight:600;color:var(--cb-dark);margin-bottom:2px}.step-preview p{font-size:12px;color:var(--cb-gray-400);line-height:1.4}
+  .steps-blurred{filter:blur(6px);pointer-events:none;user-select:none}.steps-blur-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2;background:linear-gradient(180deg,rgba(250,250,248,0.3) 0%,rgba(250,250,248,0.85) 50%,rgba(250,250,248,0.95) 100%);border-radius:14px;cursor:pointer;transition:opacity 0.3s}.steps-blur-overlay:hover .btn-primary{background:var(--cb-orange-hover);transform:translateY(-1px)}.steps-blur-overlay.hidden{display:none;}.steps-blur-cta{text-align:center;padding:12px 24px}
+  .modal-overlay{display:none;position:fixed;inset:0;z-index:1000;background:rgba(26,26,26,0.55);backdrop-filter:blur(5px);align-items:center;justify-content:center;padding:24px;animation:mFadeIn 0.2s ease-out}.modal-overlay.active{display:flex}@keyframes mFadeIn{from{opacity:0}to{opacity:1}}@keyframes mSlideUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+  .modal-card{background:var(--cb-white);border-radius:20px;padding:36px 32px;width:100%;max-width:440px;position:relative;box-shadow:0 24px 64px rgba(0,0,0,0.15);animation:mSlideUp 0.3s ease-out}.modal-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--cb-orange),#F5A623);border-radius:20px 20px 0 0}
+  .modal-close{position:absolute;top:14px;right:14px;width:30px;height:30px;background:var(--cb-gray-100);border:none;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center}.modal-close svg{width:14px;height:14px;stroke:var(--cb-gray-600);fill:none;stroke-width:2.5;stroke-linecap:round}
+  .modal-title{font-size:18px;font-weight:700;color:var(--cb-dark);margin-bottom:4px;letter-spacing:-0.3px}.modal-sub{font-size:13px;color:var(--cb-gray-400);margin-bottom:22px;line-height:1.5}
+  .form-group{margin-bottom:16px}.form-label{display:block;font-size:12px;font-weight:600;color:var(--cb-charcoal);margin-bottom:5px}.form-input{width:100%;padding:12px 14px;font-family:var(--font-main);font-size:15px;color:var(--cb-charcoal);background:var(--cb-off-white);border:1.5px solid var(--cb-gray-200);border-radius:10px;outline:none;transition:border-color 0.2s,box-shadow 0.2s}.form-input::placeholder{color:var(--cb-gray-400)}.form-input:focus{border-color:var(--cb-orange);box-shadow:0 0 0 3px var(--cb-orange-glow)}.form-input.error{border-color:var(--cb-red)}.form-error{font-size:11px;color:var(--cb-red);margin-top:3px;display:none}.form-error.visible{display:block}.modal-note{font-size:11px;color:var(--cb-gray-400);text-align:center;margin-top:12px;line-height:1.5}
+  .confirm-bar{background:var(--cb-green-light);border-radius:12px;padding:16px 20px;text-align:center;margin-bottom:20px;display:none;animation:fadeIn 0.4s ease-out}.confirm-bar.visible{display:block}.confirm-bar p{font-size:14px;color:var(--cb-green);font-weight:600;margin-bottom:2px}.confirm-bar span{font-size:12px;color:var(--cb-gray-600)}
+  @media(max-width:480px){.container{padding:90px 18px 40px}.screen-title{font-size:24px}.q-text{font-size:19px}.modal-card{padding:28px 22px}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="nav-logo">cb</div><span class="nav-name">Contract Bazaar</span></nav>
+<div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+<div class="container">
+  <div class="screen active" id="screen-intro">
+    <div class="intro-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+    <h1 class="screen-title">How strong is your payment recovery case?</h1>
+    <p class="screen-sub">6 questions. Your recovery score + a free step-by-step guide sent to your email.</p>
+    <div class="intro-points">
+      <div class="intro-point"><div class="intro-point-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>Takes under 60 seconds</div>
+      <div class="intro-point"><div class="intro-point-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>100% confidential</div>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn-primary" onclick="startQuiz()">Start Assessment</button>
+  </div>
+  <div class="screen" id="screen-q1"></div><div class="screen" id="screen-q2"></div><div class="screen" id="screen-q3"></div><div class="screen" id="screen-q4"></div><div class="screen" id="screen-q5"></div><div class="screen" id="screen-q6"></div>
+
+  <!-- RESULTS -->
+  <div class="screen" id="screen-results">
+    <div class="confirm-bar" id="confirmBar"><p>Your detailed recovery guide is on its way</p><span>Check your email shortly. Our team will be in touch.</span></div>
+    <div id="resultBadge"></div>
+    <div class="score-ring-wrap">
+      <div class="score-ring"><svg viewBox="0 0 100 100"><circle class="score-ring-bg" cx="50" cy="50" r="42"/><circle class="score-ring-fill" id="scoreRingFill" cx="50" cy="50" r="42" stroke-dasharray="264" stroke-dashoffset="264"/></svg><div class="score-ring-text"><span class="score-ring-number" id="scoreNumber">0</span><span class="score-ring-label">out of 100</span></div></div>
+      <div class="score-summary"><h2 id="resultTitle"></h2><p id="resultExplanation"></p></div>
+    </div>
+    <div class="factors"><p class="factors-title">What's working for you and what's not</p><div id="factorRows"></div></div>
+    <div class="steps-preview-box" id="stepsBox" style="position:relative">
+      <div class="steps-blur-overlay" id="blurOverlay" onclick="openModal()">
+        <div class="steps-blur-cta">
+          <button class="btn-primary" style="width:auto;padding:14px 36px;font-size:15px;box-shadow:0 4px 20px rgba(232,117,26,0.35);pointer-events:none;">
+            <span style="display:flex;align-items:center;gap:8px;justify-content:center;">
+              <svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:white;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Email Me My Next Steps
+            </span>
+          </button>
+          <p style="font-size:12px;color:var(--cb-gray-400);margin-top:10px;">Your personalized recovery guide, straight to your inbox</p>
+        </div>
+      </div>
+      <div id="stepsContent"><p class="steps-preview-header">Your recommended next steps</p><div id="stepsPreviewList"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="formModal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal()"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <h2 class="modal-title">Get your detailed recovery guide</h2>
+    <p class="modal-sub">We'll email you the full step-by-step guide and call you to discuss a couple of follow-up questions and next steps on how we can help you recover your money.</p>
+    <div class="form-group"><label class="form-label">Your Name</label><input type="text" class="form-input" id="fName" placeholder="Full name" autocomplete="name"><div class="form-error" id="fNameErr">Please enter your name</div></div>
+    <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" id="fEmail" placeholder="you@company.com" autocomplete="email"><div class="form-error" id="fEmailErr">Please enter a valid email</div></div>
+    <div class="form-group"><label class="form-label">Phone Number</label><input type="tel" class="form-input" id="fPhone" placeholder="10-digit mobile" maxlength="10" autocomplete="tel"><div class="form-error" id="fPhoneErr">Please enter a valid 10-digit number</div></div>
+    <button class="btn-primary" onclick="submitForm()">Email Me My Next Steps</button>
+    <p class="modal-note">Your information is kept strictly confidential.</p>
+  </div>
+</div>
+
+<script>
+const questions=[{id:"amount",number:"QUESTION 1 OF 6",text:"How much payment is currently stuck?",options:[{label:"Below Rs.1 Lakh",value:"below_1l",score:0},{label:"Rs.1 - 3 Lakhs",value:"1l_3l",score:1},{label:"Rs.3 - 10 Lakhs",value:"3l_10l",score:2},{label:"Rs.10 - 25 Lakhs",value:"10l_25l",score:3},{label:"Rs.25 Lakhs - 1 Crore",value:"25l_1cr",score:4},{label:"Above Rs.1 Crore",value:"above_1cr",score:5}]},{id:"duration",number:"QUESTION 2 OF 6",text:"How long has this payment been overdue?",options:[{label:"Less than 1 month",value:"lt_1m",score:5},{label:"1 - 3 months",value:"1_3m",score:4},{label:"3 - 6 months",value:"3_6m",score:3},{label:"6 - 12 months",value:"6_12m",score:1},{label:"More than 12 months",value:"gt_12m",score:0}]},{id:"contract",number:"QUESTION 3 OF 6",text:"Do you have a written agreement or contract with the other party?",options:[{label:"Yes, a signed contract",value:"yes",score:5},{label:"Partially (some terms in email or WhatsApp)",value:"partial",score:3},{label:"No written agreement",value:"no",score:0}]},{id:"proof",number:"QUESTION 4 OF 6",text:"Do you have proof that the work was delivered or the service was provided?",options:[{label:"Strong proof (invoices, signed delivery challans, sign-offs)",value:"strong",score:5},{label:"Some proof (emails, WhatsApp messages, photos)",value:"some",score:3},{label:"No documentation",value:"none",score:0}]},{id:"acknowledged",number:"QUESTION 5 OF 6",text:"Has the other party acknowledged that they owe this payment?",options:[{label:"Yes, in writing (email, message, letter)",value:"written",score:5},{label:"Yes, but only verbally",value:"verbal",score:3},{label:"No acknowledgment",value:"no",score:1},{label:"They are actively disputing it",value:"disputing",score:0}]},{id:"action_taken",number:"QUESTION 6 OF 6",text:"What formal steps have you taken so far to recover this payment?",options:[{label:"Sent a legal notice through a lawyer",value:"legal_notice",score:5},{label:"Sent a written demand (email or letter)",value:"written_demand",score:3},{label:"Only verbal follow-ups (calls, in-person)",value:"verbal",score:1},{label:"Nothing formal yet",value:"nothing",score:0}]}];
+
+let answers={},currentScreen="intro";
+
+questions.forEach((q,i)=>{const s=document.getElementById(`screen-q${i+1}`);let h=`<p class="q-number">${q.number}</p><h2 class="q-text">${q.text}</h2><div class="q-options">`;q.options.forEach(o=>{h+=`<button class="q-option" data-qid="${q.id}" data-value="${o.value}" data-score="${o.score}" onclick="selectOption(this,${i})"><span class="q-option-dot"></span>${o.label}</button>`});h+=`</div><div class="spacer"></div>`;if(i>0)h+=`<button class="btn-back" onclick="goBack(${i})">Back</button>`;s.innerHTML=h});
+
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));const el=document.getElementById(id);void el.offsetWidth;el.classList.add('active');currentScreen=id;updateProgress();window.scrollTo(0,0)}
+function updateProgress(){const m={'screen-intro':0,'screen-q1':1,'screen-q2':2,'screen-q3':3,'screen-q4':4,'screen-q5':5,'screen-q6':6,'screen-results':7};document.getElementById('progressBar').style.width=((m[currentScreen]||0)/7)*100+'%'}
+function startQuiz(){showScreen('screen-q1')}
+function selectOption(btn,i){const q=questions[i];btn.parentElement.querySelectorAll('.q-option').forEach(s=>s.classList.remove('selected'));btn.classList.add('selected');answers[q.id]={value:btn.dataset.value,score:parseInt(btn.dataset.score),label:btn.textContent.trim()};setTimeout(()=>{i<questions.length-1?showScreen(`screen-q${i+2}`):showResults()},300)}
+function goBack(i){showScreen(i===0?'screen-intro':`screen-q${i}`)}
+
+function calculateStrength(){const w={contract:2,proof:1.5,acknowledged:1.5,duration:1.2,action_taken:0.8};let t=0,m=0;for(const k of Object.keys(w)){if(answers[k])t+=answers[k].score*w[k];m+=5*w[k]}const p=Math.round((t/m)*100);return{score:p,category:p>=65?"strong":p>=35?"moderate":"weak"}}
+
+function getExplanation(s){const hc=answers.contract?.value==="yes",hp=answers.proof?.value==="strong",nc=answers.contract?.value==="no",np=answers.proof?.value==="none",lo=["6_12m","gt_12m"].includes(answers.duration?.value),di=answers.acknowledged?.value==="disputing",na=answers.action_taken?.value==="nothing";if(s==="strong"){let t="Your case has solid fundamentals.";if(hc)t+=" You have a written agreement, the strongest foundation.";if(hp)t+=" Your documentation is strong.";if(na)t+=" The main gap is no formal recovery steps yet, which is an opportunity.";return t}if(s==="moderate"){let t="Your case is recoverable, but there are gaps.";if(nc)t+=" No written contract, but evidence like invoices and messages can establish the arrangement.";else if(!hp)t+=" Your documentation could be stronger.";if(lo)t+=" Acting sooner improves your chances.";if(di)t+=" The dispute adds complexity but doesn't eliminate options.";return t}let t="Your case has challenges, but recovery is not off the table.";if(nc&&np)t+=" Priority is building an evidence trail.";if(lo)t+=" The timeline makes this harder, but structured action helps.";return t+" A professional assessment would identify the best path."}
+
+function getSteps(s){const nc=answers.contract?.value==="no",hl=answers.action_taken?.value==="legal_notice",hw=answers.action_taken?.value==="written_demand";if(s==="strong"){const st=[{title:"Organize your evidence into a case file",desc:"Compile contract, invoices, delivery proof into one structured document."}];if(!hw&&!hl)st.push({title:"Issue a formal written demand",desc:"References contract clauses, amounts, and a clear deadline."});if(!hl)st.push({title:"Escalate with a legal notice",desc:"Triggers a formal 15-30 day response window."});st.push({title:"Formal recovery proceedings if needed",desc:"Mediation, MSME Samadhaan, or civil proceedings."});return st}if(s==="moderate"){const st=[{title:"Consolidate your evidence trail",desc:"Emails, WhatsApp, invoices, bank records, challans."}];if(nc)st.push({title:"Build a payment position document",desc:"Structured summary of who owes what, based on evidence."});if(!hw&&!hl)st.push({title:"Send a formal written demand",desc:"Documented demand referencing evidence and amounts."});st.push({title:"Evaluate legal escalation options",desc:"Professional advice on the best next step."});return st}return[{title:"Document everything you have",desc:"Communication, transfers, photos of work."},{title:"Create a written trail now",desc:"Send a summary via WhatsApp/email. Any response = evidence."},{title:"Explore mediation first",desc:"Faster, cheaper than litigation."},{title:"Get a professional assessment",desc:"Evaluate if formal action is viable."}]}
+
+function showResults(){const{score,category}=calculateStrength();window._score=score;window._strength=category;window._steps=getSteps(category);
+const bl={strong:"Strong Recovery Position",moderate:"Moderate Recovery Position",weak:"Needs Professional Assessment"};const csv='<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>';const asv='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
+document.getElementById('resultBadge').innerHTML=`<div class="result-badge ${category}">${category==="strong"?csv:asv} ${bl[category]}</div>`;
+const circ=2*Math.PI*42;document.getElementById('scoreRingFill').classList.add(category);setTimeout(()=>{document.getElementById('scoreRingFill').style.strokeDashoffset=circ-(score/100)*circ},150);document.getElementById('scoreNumber').textContent=score;
+document.getElementById('resultTitle').textContent="Here's where you stand";document.getElementById('resultExplanation').textContent=getExplanation(category);
+const facs=[{key:"contract",label:"Agreement",max:5},{key:"proof",label:"Documentation",max:5},{key:"acknowledged",label:"Acknowledgment",max:5},{key:"duration",label:"Timing",max:5},{key:"action_taken",label:"Action Taken",max:5}];let fh='';facs.forEach(f=>{const v=answers[f.key]?.score||0;const p=(v/f.max)*100;fh+=`<div class="factor-row"><span class="factor-label">${f.label}</span><div class="factor-bar-bg"><div class="factor-bar-fill ${p>=60?'good':p>=30?'mid':'low'}" style="width:${p}%"></div></div><span class="factor-val">${v}/${f.max}</span></div>`});document.getElementById('factorRows').innerHTML=fh;
+let sh='';window._steps.forEach((s,i)=>{sh+=`<div class="step-preview"><div class="step-preview-num">${i+1}</div><div><h4>${s.title}</h4><p>${s.desc}</p></div></div>`});document.getElementById('stepsPreviewList').innerHTML=sh;
+document.getElementById('stepsContent').classList.add('steps-blurred');showScreen('screen-results')}
+
+function openModal(){document.getElementById('formModal').classList.add('active');document.body.style.overflow='hidden'}
+function closeModal(){document.getElementById('formModal').classList.remove('active');document.body.style.overflow=''}
+document.getElementById('formModal').addEventListener('click',function(e){if(e.target===this)closeModal()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
+document.getElementById('fPhone').addEventListener('input',function(){this.value=this.value.replace(/\D/g,'').slice(0,10)});
+
+function submitForm(){const n=document.getElementById('fName'),e=document.getElementById('fEmail'),p=document.getElementById('fPhone');let v=true;
+[n,e,p].forEach(el=>el.classList.remove('error'));document.querySelectorAll('.form-error').forEach(el=>el.classList.remove('visible'));
+if(!n.value.trim()){n.classList.add('error');document.getElementById('fNameErr').classList.add('visible');v=false}
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.value.trim())){e.classList.add('error');document.getElementById('fEmailErr').classList.add('visible');v=false}
+if(!/^[6-9]\d{9}$/.test(p.value.trim())){p.classList.add('error');document.getElementById('fPhoneErr').classList.add('visible');v=false}
+if(!v)return;
+closeModal();
+document.getElementById('stepsContent').classList.remove('steps-blurred');document.getElementById('blurOverlay').classList.add('hidden');
+document.getElementById('confirmBar').classList.add('visible');
+window.scrollTo({top:0,behavior:'smooth'});
+const stuckVal=answers.amount?.value||"";const qualified=["3l_10l","10l_25l","25l_1cr","above_1cr"].includes(stuckVal);
+console.log("LEAD:",{name:n.value.trim(),email:e.value.trim(),phone:p.value.trim(),answers,strength:window._strength,score:window._score,stuckAmount:stuckVal,leadType:qualified?"priority":"nurture",timestamp:new Date().toISOString()})}
+</script>
+</body>
+</html>
